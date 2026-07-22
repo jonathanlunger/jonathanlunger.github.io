@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700">
+<rect width="1200" height="700" rx="36" fill="#111319"/>
+<text x="70" y="78" fill="#f19a89" font-family="Arial" font-size="30" font-weight="700">PC build and break/fix workflow</text>
+<text x="70" y="116" fill="#b9b5b0" font-family="Arial" font-size="18">From parts selection to stability testing, with diagnosis at each layer.</text>
+<g font-family="Arial" text-anchor="middle">
+<g transform="translate(75 205)"><rect width="200" height="150" rx="24" fill="#1b1e25" stroke="#e78373"/><text x="100" y="54" fill="#fff" font-size="22" font-weight="700">Plan</text><text x="100" y="92" fill="#b9b5b0" font-size="16">Budget · workload</text><text x="100" y="120" fill="#b9b5b0" font-size="16">compatibility</text></g>
+<g transform="translate(305 205)"><rect width="200" height="150" rx="24" fill="#1b1e25" stroke="#e78373"/><text x="100" y="54" fill="#fff" font-size="22" font-weight="700">Assemble</text><text x="100" y="92" fill="#b9b5b0" font-size="16">Board · CPU · memory</text><text x="100" y="120" fill="#b9b5b0" font-size="16">cooling · cabling</text></g>
+<g transform="translate(535 205)"><rect width="200" height="150" rx="24" fill="#1b1e25" stroke="#e78373"/><text x="100" y="54" fill="#fff" font-size="22" font-weight="700">Configure</text><text x="100" y="92" fill="#b9b5b0" font-size="16">BIOS · storage</text><text x="100" y="120" fill="#b9b5b0" font-size="16">Windows · drivers</text></g>
+<g transform="translate(765 205)"><rect width="200" height="150" rx="24" fill="#1b1e25" stroke="#e78373"/><text x="100" y="54" fill="#fff" font-size="22" font-weight="700">Validate</text><text x="100" y="92" fill="#b9b5b0" font-size="16">Temperatures · memory</text><text x="100" y="120" fill="#b9b5b0" font-size="16">storage · load</text></g>
+<g transform="translate(995 205)"><rect width="130" height="150" rx="24" fill="#1b1e25" stroke="#e78373"/><text x="65" y="54" fill="#fff" font-size="22" font-weight="700">Handoff</text><text x="65" y="94" fill="#b9b5b0" font-size="16">updates</text><text x="65" y="121" fill="#b9b5b0" font-size="16">notes</text></g>
+</g>
+<g fill="none" stroke="#f19a89" stroke-width="7"><path d="M280 280 H295"/><path d="M510 280 H525"/><path d="M740 280 H755"/><path d="M970 280 H985"/></g>
+<rect x="75" y="445" width="1050" height="150" rx="24" fill="#171a20"/>
+<text x="105" y="490" fill="#fff" font-family="Arial" font-size="22" font-weight="700">Common diagnosis paths</text>
+<text x="105" y="530" fill="#b9b5b0" font-family="Arial" font-size="18">No POST · unstable memory profile · thermal throttling · storage migration · driver conflicts · power sizing · pump/airlock issues</text>
+<text x="105" y="568" fill="#b9b5b0" font-family="Arial" font-size="18">Each fix ends with a repeatable validation step instead of “it turned on once.”</text>
+</svg>

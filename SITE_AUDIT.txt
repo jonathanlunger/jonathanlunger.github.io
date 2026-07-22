@@ -1,0 +1,7 @@
+Files: 73
+Checked local references: 228
+Missing local references: 0
+Raster image decode errors: 0
+JavaScript syntax: passed
+Projects JSON: valid
+Added: 65+ TryHackMe labs and expanded Splunk training section

@@ -1,0 +1,1203 @@
+[
+  {
+    "id": "wazuh",
+    "title": "Wazuh SOC Home Lab",
+    "category": "cyber",
+    "label": "SOC & Detection",
+    "summary": "Designed and built an isolated Wazuh security operations lab across Ubuntu, Windows 11, and Kali Linux. I onboarded the Windows endpoint, collected Sysmon and Windows Defender Firewall telemetry, created and troubleshot a custom detection rule, generated controlled Nmap activity, and confirmed the complete path from endpoint event to searchable dashboard alert.",
+    "employer": "Demonstrates end-to-end monitoring work: architecture, agent deployment, log ingestion, rule development, MITRE ATT&CK mapping, controlled validation, dashboard analysis, troubleshooting, and evidence-based documentation. The repository includes failed attempts, root causes, fixes, and validation instead of showing only the final result.",
+    "scope": [
+      "Ubuntu Wazuh manager and dashboard",
+      "Windows 11 endpoint with Sysmon and Wazuh agent",
+      "Kali Linux testing system",
+      "VMware host-only network with controlled NAT access"
+    ],
+    "actions": [
+      "Enabled Windows Defender Firewall dropped-packet logging.",
+      "Configured the Wazuh agent to ingest pfirewall.log.",
+      "Created custom rule 100100 by chaining to Wazuh rule 4101.",
+      "Mapped the activity to MITRE ATT&CK T1046 Network Service Discovery.",
+      "Generated a controlled Nmap scan and confirmed six level-7 alerts.",
+      "Used wazuh-logtest and wazuh-analysisd to diagnose parsing, XML, loading, and matching problems."
+    ],
+    "metrics": [
+      [
+        "3",
+        "virtual machines"
+      ],
+      [
+        "6",
+        "level-7 alerts"
+      ],
+      [
+        "100100",
+        "custom rule"
+      ],
+      [
+        "T1046",
+        "ATT&CK mapping"
+      ]
+    ],
+    "evidence": [
+      "Network topology and IP map",
+      "Healthy Wazuh agent status",
+      "Firewall log configuration",
+      "Rule test output",
+      "Dashboard alert list",
+      "Timeline showing all six alerts"
+    ],
+    "problems": [
+      [
+        "Rule loaded but did not fire",
+        "The event fields did not match the first rule condition.",
+        "Reviewed parsed fields with wazuh-logtest and changed the matching logic."
+      ],
+      [
+        "XML and rule-loading errors",
+        "Small syntax changes prevented the custom file from loading.",
+        "Validated XML, restarted the manager, and checked analysisd output before testing again."
+      ],
+      [
+        "Activity existed but was not searchable",
+        "The Windows firewall log was not yet being collected.",
+        "Enabled dropped-packet logging and added the log location to the agent configuration."
+      ]
+    ],
+    "findings": [
+      "The final alert path was reproducible from controlled scan to indexed event.",
+      "The custom rule produced six level-7 alerts for the test window.",
+      "The write-up records failed attempts instead of presenting only the successful final state."
+    ],
+    "limits": [
+      "The activity was generated in a controlled lab, not a production intrusion.",
+      "The rule is designed for learning and requires tuning before use in a real network.",
+      "No passwords, tokens, or private keys are included in the public documentation."
+    ],
+    "next": [
+      "Add normal-traffic baselining and suppression rules.",
+      "Create a dashboard panel for repeated scan sources.",
+      "Expand the lab with an additional endpoint and a case-management handoff."
+    ],
+    "tools": [
+      "Wazuh",
+      "VMware",
+      "Windows 11",
+      "Sysmon",
+      "Kali Linux",
+      "Nmap",
+      "MITRE ATT&CK"
+    ],
+    "repo": "Wazuh-Soc-homelab",
+    "diagram": "diagram-wazuh.svg"
+  },
+  {
+    "id": "midriver",
+    "title": "MidRiver Health Incident Response",
+    "category": "cyber",
+    "label": "Incident Response",
+    "summary": "Investigated a simulated healthcare intrusion by correlating suspicious remote access, privileged Windows activity, temporary-directory execution, encoded PowerShell, DNS, firewall, NetFlow, intrusion-detection, and packet evidence. I built a defensible timeline from initial access through suspected data movement and audit-log clearing.",
+    "employer": "Demonstrates how I move beyond one alert and combine endpoint, identity, and network evidence into an incident narrative. The report separates confirmed facts from analytical judgments, explains evidentiary limits, and turns findings into practical containment and detection recommendations.",
+    "scope": [
+      "Suspicious virtual private network authentication",
+      "Finance workstation activity",
+      "Windows security and PowerShell events",
+      "Network flow, firewall, DNS, intrusion-detection, and packet evidence"
+    ],
+    "actions": [
+      "Started with anomalous remote access tied to a finance workstation.",
+      "Identified immediate privileged activity, including Event ID 4672.",
+      "Tracked updater.exe execution from a temporary directory and encoded PowerShell.",
+      "Compared endpoint and network evidence across six log families.",
+      "Identified sustained outbound HTTPS transfers exceeding 2 GB.",
+      "Documented log clearing, containment priorities, and defensive recommendations."
+    ],
+    "metrics": [
+      [
+        "2+ GB",
+        "suspected transfer"
+      ],
+      [
+        "6",
+        "log families"
+      ],
+      [
+        "7",
+        "investigation phases"
+      ],
+      [
+        "1",
+        "incident timeline"
+      ]
+    ],
+    "evidence": [
+      "VPN authentication",
+      "Privileged logon event",
+      "Suspicious executable path",
+      "Encoded PowerShell activity",
+      "Outbound transfer graph",
+      "Audit-log clearing"
+    ],
+    "problems": [
+      [
+        "No single source told the full story",
+        "Endpoint and network events were separated across different data sets.",
+        "Built a common timeline and normalized the important timestamps."
+      ],
+      [
+        "Large transfer did not identify content",
+        "Flow data showed volume but not the exact files.",
+        "Described the transfer as suspected exfiltration and stated the evidentiary limit."
+      ],
+      [
+        "Encoded command required context",
+        "PowerShell encoding alone did not prove intent.",
+        "Compared execution timing, parent activity, destination traffic, and surrounding events."
+      ]
+    ],
+    "findings": [
+      "Unauthorized access progressed quickly into privileged activity.",
+      "Execution and PowerShell evidence aligned with suspicious outbound transfer behavior.",
+      "Audit-log clearing occurred before disconnection and increased the incident severity."
+    ],
+    "limits": [
+      "This is a simulated case with prepared evidence.",
+      "Transfer volume supports suspected data movement but does not identify every transferred file.",
+      "Recommendations are based on the available logs and should be validated against live systems."
+    ],
+    "next": [
+      "Create detection searches for the observed behaviors.",
+      "Add identity-risk and endpoint-isolation decision points.",
+      "Develop a short executive incident summary alongside the technical report."
+    ],
+    "tools": [
+      "Splunk",
+      "Windows Events",
+      "VPN Logs",
+      "DNS",
+      "Firewall",
+      "NetFlow",
+      "IDS",
+      "Wireshark"
+    ],
+    "repo": "MidRiver-Health-Incident-Response",
+    "diagram": "diagram-forensics.svg"
+  },
+  {
+    "id": "phishing",
+    "title": "Phishing & Harassment Investigation",
+    "category": "forensics",
+    "label": "Email & Network Forensics",
+    "summary": "Performed a formal phishing and online-harassment investigation using packet captures, email headers, web sessions, form submissions, IP and MAC resolution, user-agent comparison, and timestamp correlation. I reconstructed the sequence of activity while avoiding unsupported claims about the person physically using the device.",
+    "employer": "Demonstrates careful evidence correlation, chain-of-custody thinking, timeline construction, and court-level documentation. I used several independent artifacts to support a likely source device while clearly documenting why a device match is not absolute proof of a human actor.",
+    "scope": [
+      "Packet capture containing web and mail-related activity",
+      "Gmail session artifacts",
+      "Anonymous form submission",
+      "Email-header authentication and rewriting behavior"
+    ],
+    "actions": [
+      "Filtered the capture to isolate 618 mail-related frames.",
+      "Followed HTTP streams and reviewed form submissions, headers, and session cookies.",
+      "Correlated a Gmail session and harassment POST less than two minutes apart.",
+      "Matched internal IP address, MAC address, and user-agent data to the likely source device.",
+      "Explained how the anonymous-email service rewrote the From header.",
+      "Produced a formal timeline with supported findings and attribution limits."
+    ],
+    "metrics": [
+      [
+        "618",
+        "mail-related frames"
+      ],
+      [
+        "<2 min",
+        "event separation"
+      ],
+      [
+        "3",
+        "matching identifiers"
+      ],
+      [
+        "1",
+        "supported timeline"
+      ]
+    ],
+    "evidence": [
+      "Frame filter results",
+      "Gmail session",
+      "Harassment POST",
+      "IP and MAC mapping",
+      "Matching user-agent string",
+      "Header authentication analysis"
+    ],
+    "problems": [
+      [
+        "The displayed sender was misleading",
+        "The service rewrote the From field.",
+        "Separated visible sender text from transport and authentication evidence."
+      ],
+      [
+        "A device match is not a person match",
+        "Network identifiers tied activity to a device, not the physical operator.",
+        "Reported likely device attribution and clearly stated the remaining uncertainty."
+      ],
+      [
+        "The capture contained unrelated traffic",
+        "Noise made the relevant session difficult to follow.",
+        "Used targeted filters and stream reconstruction before building the timeline."
+      ]
+    ],
+    "findings": [
+      "The Gmail session and submission were closely aligned in time.",
+      "Three independent identifiers supported the same likely source device.",
+      "Header behavior explained why standard sender fields were not reliable by themselves."
+    ],
+    "limits": [
+      "The evidence cannot prove who was physically at the keyboard.",
+      "Network Address Translation and shared systems can complicate attribution.",
+      "The conclusion depends on the available packet and device records."
+    ],
+    "next": [
+      "Add a concise header-analysis appendix.",
+      "Create a established checklist for webmail and anonymous-form investigations.",
+      "Map the evidence to an incident ticket format."
+    ],
+    "tools": [
+      "Wireshark",
+      "PCAP",
+      "HTTP Streams",
+      "Email Headers",
+      "Cookies",
+      "SPF",
+      "DKIM",
+      "DMARC"
+    ],
+    "repo": "Phishing-Report",
+    "diagram": "diagram-forensics.svg"
+  },
+  {
+    "id": "lone-wolf",
+    "title": "Lone Wolf Digital Forensics Investigation",
+    "category": "forensics",
+    "label": "Disk, Memory & Cloud",
+    "summary": "Correlated disk, memory, browser, document, deleted-file, and cloud-storage artifacts into one supported timeline.",
+    "employer": "Shows that I can work through a large evidence set, verify artifacts across sources, and separate confirmed facts from inference.",
+    "scope": [
+      "Segmented forensic disk image",
+      "Memory image",
+      "Browser and Windows artifacts",
+      "Local documents and deleted files",
+      "Five cloud-storage platforms"
+    ],
+    "actions": [
+      "Verified and examined the disk and memory evidence.",
+      "Reviewed browser history, Registry artifacts, local documents, and deleted content.",
+      "Compared memory-resident communications with disk artifacts.",
+      "Reviewed OneDrive, Google Drive, Dropbox, Box, and Amazon S3 synchronization artifacts.",
+      "Correlated evidence into one timeline.",
+      "Produced a formal report with content warnings, limitations, and defensible conclusions."
+    ],
+    "metrics": [
+      [
+        "2",
+        "primary evidence images"
+      ],
+      [
+        "5",
+        "cloud platforms"
+      ],
+      [
+        "9+",
+        "artifact classes"
+      ],
+      [
+        "1",
+        "unified timeline"
+      ]
+    ],
+    "evidence": [
+      "Evidence verification",
+      "Browser history",
+      "Registry artifacts",
+      "Recovered documents",
+      "Memory communications",
+      "Cloud synchronization records"
+    ],
+    "problems": [
+      [
+        "Evidence volume was large",
+        "One artifact could easily be overemphasized.",
+        "Organized findings by investigative question and required cross-source support."
+      ],
+      [
+        "Cloud artifacts varied by platform",
+        "Each service stored different local traces.",
+        "Compared account, path, timestamp, and synchronization evidence separately for each service."
+      ],
+      [
+        "Deleted content lacked complete context",
+        "Recovery did not always preserve surrounding activity.",
+        "Used deletion status as one part of the timeline rather than a stand-alone conclusion."
+      ]
+    ],
+    "findings": [
+      "Multiple artifact classes supported a consistent sequence of activity.",
+      "Cloud synchronization records connected local evidence to several services.",
+      "The strongest conclusions came from agreement between independent sources."
+    ],
+    "limits": [
+      "Some cloud content cannot be reconstructed from local artifacts alone.",
+      "Recovered files may lack full original context.",
+      "Attribution is limited to the accounts, devices, and artifacts present in the evidence."
+    ],
+    "next": [
+      "Create a shorter recruiter-facing report excerpt.",
+      "Add a visual timeline of the strongest findings.",
+      "Standardize cloud-artifact comparison tables."
+    ],
+    "tools": [
+      "FTK",
+      "Memory Analysis",
+      "EnCase",
+      "Windows Registry",
+      "Browser Artifacts",
+      "Cloud Artifacts"
+    ],
+    "repo": "lone-wolf-digital-forensics-investigation",
+    "diagram": "diagram-forensics.svg"
+  },
+  {
+    "id": "price",
+    "title": "Corporate Insider Investigation",
+    "category": "forensics",
+    "label": "Corporate Forensics",
+    "summary": "Investigated suspected insider activity, unauthorized access, and possible data exposure in a simulated corporate case.",
+    "employer": "Shows how digital forensics supports a management, legal, or security decision by explaining what was accessed and what the evidence does or does not prove.",
+    "scope": [
+      "Corporate workstation and user activity",
+      "Sensitive documents and file metadata",
+      "Application and account artifacts",
+      "Potential removable-media and network-share activity"
+    ],
+    "actions": [
+      "Scoped the case around insider risk, unauthorized access, and possible exposure.",
+      "Reviewed account, file, application, document, browser, and system artifacts.",
+      "Correlated user activity and timestamps.",
+      "Reviewed deleted shortcuts, network-share access, and possible removable-media context.",
+      "Separated suspicious behavior from normal business activity.",
+      "Produced a formal report with findings, evidence gaps, and attribution limits."
+    ],
+    "metrics": [
+      [
+        "Corporate",
+        "scenario"
+      ],
+      [
+        "Cross-source",
+        "correlation"
+      ],
+      [
+        "7",
+        "analysis phases"
+      ],
+      [
+        "Formal",
+        "report"
+      ]
+    ],
+    "evidence": [
+      "Financial file access",
+      "User communications",
+      "Network-share shortcut",
+      "Removable-media context",
+      "Deleted artifacts",
+      "Timeline correlation"
+    ],
+    "problems": [
+      [
+        "Several artifacts were suggestive but not conclusive",
+        "Shortcut and history artifacts did not prove copying or execution.",
+        "Used careful language and required corroborating evidence before stronger conclusions."
+      ],
+      [
+        "Business context mattered",
+        "Some access could be normal for the employee's role.",
+        "Compared technical evidence with role and timing instead of assuming malicious intent."
+      ],
+      [
+        "Possible anti-forensic context lacked execution proof",
+        "A secure-deletion download did not prove it was used.",
+        "Reported it as context and listed the execution artifacts needed for confirmation."
+      ]
+    ],
+    "findings": [
+      "Financial and network-share activity occurred during a period of concerning communications.",
+      "Deleted and removable-media artifacts increased investigative interest but did not independently prove data theft.",
+      "The report preserved uncertainty where the evidence was incomplete."
+    ],
+    "limits": [
+      "A shortcut does not prove that a file was copied.",
+      "A download history artifact does not prove program execution.",
+      "Role-based access and shared systems can complicate user attribution."
+    ],
+    "next": [
+      "Add an evidence-strength rating to each finding.",
+      "Create a separate executive summary for nontechnical readers.",
+      "Map recommended evidence collection to each unresolved question."
+    ],
+    "tools": [
+      "Disk Forensics",
+      "File Metadata",
+      "Timeline Analysis",
+      "User Attribution",
+      "Deleted Artifacts"
+    ],
+    "repo": "price-software-digital-forensics-investigation",
+    "diagram": "diagram-forensics.svg"
+  },
+  {
+    "id": "manson",
+    "title": "Legacy Windows Investigation",
+    "category": "forensics",
+    "label": "Legacy-System Forensics",
+    "summary": "Examined a controlled Windows 98 image for firearm-related browsing, documents, emails, image artifacts, and user activity.",
+    "employer": "Shows that I can investigate an older platform methodically when modern user attribution and automated artifacts are limited.",
+    "scope": [
+      "Windows 98 FAT32 disk image",
+      "Browser and image artifacts",
+      "Documents and email records",
+      "File-system timeline and user context"
+    ],
+    "actions": [
+      "Identified the operating system and FAT32 file system.",
+      "Reviewed searches, firearm-related websites, and downloaded image artifacts.",
+      "Compared image creation times with browsing sessions.",
+      "Reviewed sales-related documents and email references to merchandise.",
+      "Built a timeline across searches, files, documents, and communications.",
+      "Documented why the platform could not support definitive individual attribution."
+    ],
+    "metrics": [
+      [
+        "Windows 98",
+        "platform"
+      ],
+      [
+        "FAT32",
+        "file system"
+      ],
+      [
+        "Multiple",
+        "artifact sources"
+      ],
+      [
+        "Formal",
+        "report"
+      ]
+    ],
+    "evidence": [
+      "Operating-system identification",
+      "Browsing searches",
+      "Image artifacts",
+      "Sales spreadsheet",
+      "Task document",
+      "Email records"
+    ],
+    "problems": [
+      [
+        "Legacy platform had limited attribution",
+        "The system did not provide modern per-user audit depth.",
+        "Used path, account, timestamp, and content correlation while stating the limitation."
+      ],
+      [
+        "Browser cache and deliberate saves can look similar",
+        "Image existence alone did not explain how it was stored.",
+        "Compared paths, timestamps, and related browsing activity."
+      ],
+      [
+        "The word merchandise was ambiguous",
+        "Email language did not explicitly identify the goods.",
+        "Interpreted it only in context with related artifacts and avoided overstatement."
+      ]
+    ],
+    "findings": [
+      "Searches, websites, images, and documents formed repeated clusters of related activity.",
+      "Several image artifacts were stored in the same merchandise directory.",
+      "The evidence supported system activity but not definitive identification of the physical user."
+    ],
+    "limits": [
+      "Windows 98 provides limited user separation and auditing.",
+      "The same computer may have been accessible to multiple people.",
+      "Contextual email language is not direct proof of specific sales."
+    ],
+    "next": [
+      "Create a simplified timeline image.",
+      "Add a legacy-artifact reference sheet.",
+      "Compare the workflow with a modern NTFS investigation."
+    ],
+    "tools": [
+      "Windows 98",
+      "FAT32",
+      "Disk Forensics",
+      "Browser Artifacts",
+      "Timeline Reconstruction"
+    ],
+    "repo": "manson-firearm-sales-investigation",
+    "diagram": "diagram-forensics.svg"
+  },
+  {
+    "id": "ddos",
+    "title": "SYN/ACK Reflection DDoS Analysis",
+    "category": "network",
+    "label": "Network Forensics",
+    "summary": "Analyzed a 30-minute packet capture from a reflection attack that caused a public-facing outage.",
+    "employer": "Shows that I can turn packet statistics into an understandable incident narrative with defensible classification and practical mitigation.",
+    "scope": [
+      "Thirty-minute packet capture",
+      "TCP flag analysis",
+      "Endpoint and conversation statistics",
+      "Attack timing and source distribution"
+    ],
+    "actions": [
+      "Identified 10.10.10.10 as the primary target.",
+      "Measured approximately 12,000 SYN and ACK packets arriving in roughly 0.2 seconds.",
+      "Identified 7,057 unique source IP addresses.",
+      "Reviewed concurrent SSH PSH traffic as possible distracting activity.",
+      "Explained why the flag and source pattern supported reflection.",
+      "Developed filtering, rate-limiting, and upstream mitigation recommendations."
+    ],
+    "metrics": [
+      [
+        "12,000",
+        "SYN/ACK packets"
+      ],
+      [
+        "0.2 sec",
+        "burst"
+      ],
+      [
+        "7,057",
+        "source addresses"
+      ],
+      [
+        "30 min",
+        "capture"
+      ]
+    ],
+    "evidence": [
+      "Target endpoint statistics",
+      "TCP flag distribution",
+      "Packet burst timeline",
+      "Unique source count",
+      "Conversation statistics",
+      "Concurrent SSH traffic"
+    ],
+    "problems": [
+      [
+        "High packet count alone did not identify attack type",
+        "Volume needs flag, timing, and source context.",
+        "Combined the SYN/ACK pattern with the distributed source set and target concentration."
+      ],
+      [
+        "Concurrent SSH traffic could distract the analysis",
+        "A second behavior appeared during the attack window.",
+        "Reported it separately as possible smokescreen activity rather than merging conclusions."
+      ],
+      [
+        "Packet capture represented only one vantage point",
+        "Upstream behavior was not visible.",
+        "Limited conclusions to what the captured interface observed."
+      ]
+    ],
+    "findings": [
+      "The target received an extreme SYN/ACK burst from thousands of sources.",
+      "The traffic pattern was consistent with a distributed reflection attack.",
+      "The timing aligned with the reported service disruption."
+    ],
+    "limits": [
+      "Source addresses in reflection traffic may identify reflectors rather than the original actor.",
+      "The capture does not show upstream provider controls.",
+      "The analysis cannot determine attacker identity."
+    ],
+    "next": [
+      "Create reusable Wireshark display filters.",
+      "Add packet-rate graphs by second.",
+      "Map mitigation ownership between host, firewall, and provider."
+    ],
+    "tools": [
+      "Wireshark",
+      "TCP Flags",
+      "PCAP",
+      "Endpoint Statistics",
+      "Conversation Statistics"
+    ],
+    "repo": "syn-ack-reflection-ddos-analysis",
+    "diagram": "diagram-forensics.svg"
+  },
+  {
+    "id": "parser",
+    "title": "Linux Authentication Log Parser",
+    "category": "python",
+    "label": "Python & Automation",
+    "summary": "Turned repetitive failed-SSH review into a command-line parser using regular expressions.",
+    "employer": "Shows practical automation and learning progression: build a working version, identify why it is brittle, and improve it without hiding the first attempt.",
+    "scope": [
+      "Linux auth.log input",
+      "Failed Secure Shell login events",
+      "Username and source-address extraction",
+      "Command-line output"
+    ],
+    "actions": [
+      "Created a terminal tool that accepts a log file as input.",
+      "Started with string positions to understand the raw format.",
+      "Rebuilt extraction with regular expressions.",
+      "Extracted usernames and source IP addresses from failed-password events.",
+      "Printed each event and a total failed-attempt count.",
+      "Documented limits and a roadmap for repeated-source detection."
+    ],
+    "metrics": [
+      [
+        "2",
+        "parser approaches"
+      ],
+      [
+        "CLI",
+        "workflow"
+      ],
+      [
+        "Regex",
+        "improved extraction"
+      ],
+      [
+        "100%",
+        "Python"
+      ]
+    ],
+    "evidence": [
+      "Raw input sample",
+      "String-indexing version",
+      "Regular-expression version",
+      "Parsed event output",
+      "Attempt total",
+      "Documented roadmap"
+    ],
+    "problems": [
+      [
+        "Fixed indexes broke when spacing changed",
+        "The first version depended on exact character positions.",
+        "Replaced position logic with pattern matching."
+      ],
+      [
+        "Malformed lines could interrupt processing",
+        "Not every input line followed the expected format.",
+        "Added checks so unmatched lines are skipped safely."
+      ],
+      [
+        "Output lacked aggregation",
+        "Individual events were visible but trends were not.",
+        "Added a total and documented per-address counting as the next feature."
+      ]
+    ],
+    "findings": [
+      "The regular-expression version was easier to explain and more tolerant of format variation.",
+      "The tool reduced repeated manual extraction.",
+      "The repository shows the improvement process rather than only the final code."
+    ],
+    "limits": [
+      "The parser targets known failed-password formats.",
+      "It does not currently enrich IP addresses or detect distributed attacks.",
+      "Production use would require testing against more Linux distributions and log variants."
+    ],
+    "next": [
+      "Count events per username and source address.",
+      "Add timestamps and time-window grouping.",
+      "Export structured JSON or CSV for use in a SIEM."
+    ],
+    "tools": [
+      "Python",
+      "Regular Expressions",
+      "Linux auth.log",
+      "SSH",
+      "Command Line"
+    ],
+    "repo": "linux-auth-log-parser",
+    "diagram": "diagram-forensics.svg"
+  },
+  {
+    "id": "spl",
+    "title": "SOC Detection SPL Queries",
+    "category": "cyber",
+    "label": "Splunk Detection",
+    "summary": "A growing Splunk query library shaped by hands-on TryHackMe SOC labs and focused training in time correlation, authentication, privilege, persistence, and web activity.",
+    "employer": "Shows practical SPL use: narrowing noisy data, building timelines, correlating activity across sources, and saving searches so the same logic can support established SOC workflows.",
+    "scope": [
+      "More than 65 completed TryHackMe labs across SOC analysis, incident response, networking, and digital forensics",
+      "Windows authentication, account, process, and privilege events",
+      "Linux Secure Shell, sudo, account creation, and cron activity",
+      "Web and WordPress authentication, reconnaissance, and status-code patterns",
+      "Splunk knowledge objects, saved searches, macros, calculated fields, and permissions"
+    ],
+    "actions": [
+      "Worked through hands-on TryHackMe rooms that use real or simulated Splunk datasets instead of relying only on course slides.",
+      "Filtered events by time, source, host, user, event code, process, and network indicator to reduce noise before drawing conclusions.",
+      "Used SPL commands including stats, eval, table, reverse, dedup, regex, and field selection to organize evidence and answer specific investigative questions.",
+      "Correlated failed and successful authentication, privilege changes, new accounts, process execution, Secure Shell activity, cron persistence, and web reconnaissance.",
+      "Built timelines to determine what happened first, what followed, and whether several alerts represented one coordinated sequence.",
+      "Practiced saving and reusing searches through Splunk knowledge objects so shared analysis can follow established logic and permissions.",
+      "Documented the purpose, assumptions, expected output, and likely false positives for searches instead of keeping disconnected query fragments."
+    ],
+    "metrics": [
+      [
+        "65+",
+        "TryHackMe labs"
+      ],
+      [
+        "3",
+        "log families"
+      ],
+      [
+        "SPL",
+        "query practice"
+      ],
+      [
+        "Time",
+        "correlation"
+      ]
+    ],
+    "evidence": [
+      "TryHackMe completion history and SOC lab exercises",
+      "Windows login and privilege-use searches",
+      "Linux SSH, sudo, account, and cron searches",
+      "WordPress authentication and reconnaissance searches",
+      "Timeline and correlation examples",
+      "Notes on knowledge objects, permissions, and reusable searches"
+    ],
+    "problems": [
+      [
+        "Fields varied across sources",
+        "Windows, Linux, and web logs use different names and structures.",
+        "Kept source-specific searches and documented the field assumptions."
+      ],
+      [
+        "High failure counts can be normal",
+        "Raw volume without context creates weak alerts.",
+        "Added success, source, user, status, and timing context."
+      ],
+      [
+        "Queries were easy to forget later",
+        "A search without intent becomes hard to reuse.",
+        "Documented the question and expected interpretation beside each query."
+      ]
+    ],
+    "findings": [
+      "Time correlation is often what turns several low-context events into a defensible incident timeline.",
+      "SPL is most useful when each search begins with a clear investigative question and ends with an explainable result.",
+      "Saved searches, macros, calculated fields, and consistent permissions reduce rework and help analysts use the same logic.",
+      "Hands-on labs improved familiarity with the field names, event relationships, and false-positive questions that dashboards alone can hide.",
+      "The query library now covers authentication, privilege, persistence, reconnaissance, and early incident-scoping tasks."
+    ],
+    "limits": [
+      "Queries require adaptation to the actual indexes and field extractions.",
+      "Thresholds are not universal across environments.",
+      "The repository is not presented as a turnkey production detection pack."
+    ],
+    "next": [
+      "Add screenshots and sanitized sample results from additional lab datasets.",
+      "Expand MITRE ATT&CK mappings and false-positive notes for each search.",
+      "Build compact dashboards for authentication, persistence, and suspicious process review.",
+      "Continue Microsoft Sentinel and Kusto Query Language practice while comparing the workflow with SPL."
+    ],
+    "tools": [
+      "Splunk",
+      "SPL",
+      "Windows Events",
+      "Linux Logs",
+      "WordPress Logs"
+    ],
+    "repo": "soc-detection-spl-queries",
+    "diagram": "diagram-wazuh.svg"
+  },
+  {
+    "id": "web",
+    "title": "Secure Web Server Deployment",
+    "category": "it",
+    "label": "Linux & Cloud Infrastructure",
+    "summary": "Built an Ubuntu and Docker host and published a real reservation website through Caddy and Cloudflare Tunnel.",
+    "employer": "Shows Linux administration, container operations, secure publishing, Domain Name System routing, documentation, and building a service another person can maintain.",
+    "scope": [
+      "Micro Center-based home server hardware",
+      "Ubuntu host",
+      "Docker containers and persistent volumes",
+      "Caddy reverse proxy",
+      "Cloudflare Tunnel and DNS"
+    ],
+    "actions": [
+      "Assembled and validated the server hardware.",
+      "Installed and maintained Ubuntu.",
+      "Defined container networking, volumes, and restart policies in YAML.",
+      "Configured Caddy as the reverse proxy.",
+      "Published the site through Cloudflare Tunnel with automated HTTPS.",
+      "Documented startup, validation, maintenance, and recovery."
+    ],
+    "metrics": [
+      [
+        "Docker",
+        "platform"
+      ],
+      [
+        "HTTPS",
+        "automated"
+      ],
+      [
+        "0",
+        "direct origin exposure"
+      ],
+      [
+        "Real",
+        "service"
+      ]
+    ],
+    "evidence": [
+      "Hardware validation checklist",
+      "Compose architecture",
+      "Persistent volumes",
+      "Reverse-proxy routing",
+      "Tunnel configuration",
+      "Live HTTPS validation"
+    ],
+    "problems": [
+      [
+        "The container worked locally but not through the domain",
+        "Traffic routing stopped at the reverse proxy.",
+        "Checked container ports, Caddy upstream, tunnel hostname, and DNS in order."
+      ],
+      [
+        "Services needed to recover after restart",
+        "Manual startup would make the server unreliable.",
+        "Added restart policies and validated a full reboot."
+      ],
+      [
+        "Public access should not expose unnecessary ports",
+        "Direct inbound forwarding increased risk.",
+        "Used a tunnel and kept the origin behind outbound-only connectivity."
+      ]
+    ],
+    "findings": [
+      "The site can be managed independently from the infrastructure.",
+      "Containers recover automatically after a normal restart.",
+      "Public HTTPS access works without exposing the origin address or unnecessary inbound ports."
+    ],
+    "limits": [
+      "The setup still requires routine updates and backup checks.",
+      "Tunnel availability is an external dependency.",
+      "The home environment is not a substitute for enterprise redundancy."
+    ],
+    "next": [
+      "Add automated backup reporting.",
+      "Create a restore test schedule.",
+      "Add service-health monitoring and alerting."
+    ],
+    "tools": [
+      "Ubuntu",
+      "Docker",
+      "Caddy",
+      "Cloudflare Tunnel",
+      "DNS",
+      "HTTPS",
+      "YAML"
+    ],
+    "repo": "secure-web-server-deployment",
+    "diagram": "diagram-server.svg"
+  },
+  {
+    "id": "game-server",
+    "title": "Secure Game Server SOC Lab",
+    "category": "cyber",
+    "label": "Monitored Infrastructure",
+    "summary": "Treated a Windows game server as production-style infrastructure with centralized monitoring and controlled testing.",
+    "employer": "Connects operations and security: build a service, keep it available, collect useful logs, and verify suspicious behavior is visible.",
+    "scope": [
+      "Windows-based game service",
+      "Service and system logging",
+      "Centralized Splunk searches",
+      "Controlled authentication testing"
+    ],
+    "actions": [
+      "Built and operated the server as a persistent service.",
+      "Configured service and system logging.",
+      "Established a normal operational baseline.",
+      "Created a controlled Secure Shell activity scenario.",
+      "Reviewed authentication, service availability, and system behavior together.",
+      "Documented the architecture and monitoring goals."
+    ],
+    "metrics": [
+      [
+        "Windows",
+        "platform"
+      ],
+      [
+        "Splunk",
+        "monitoring"
+      ],
+      [
+        "SSH",
+        "test scenario"
+      ],
+      [
+        "Operational",
+        "baseline"
+      ]
+    ],
+    "evidence": [
+      "Service configuration",
+      "Log source setup",
+      "Splunk searches",
+      "Normal baseline",
+      "Controlled event",
+      "Availability validation"
+    ],
+    "problems": [
+      [
+        "Service logs and security logs described different layers",
+        "Neither source alone showed full context.",
+        "Reviewed operational and authentication activity side by side."
+      ],
+      [
+        "Test traffic could affect availability",
+        "Security testing should not disrupt the service.",
+        "Used a controlled scenario and validated the service before and after."
+      ],
+      [
+        "Normal activity was not defined initially",
+        "Without a baseline, every event looked unusual.",
+        "Recorded expected ports, users, restart behavior, and common activity."
+      ]
+    ],
+    "findings": [
+      "The service remained available during controlled testing.",
+      "Relevant authentication activity was searchable centrally.",
+      "The lab demonstrates how operations context improves alert triage."
+    ],
+    "limits": [
+      "The lab is not an Internet-scale production service.",
+      "Testing was limited to safe activity.",
+      "Monitoring coverage depends on the configured log sources."
+    ],
+    "next": [
+      "Add process and file-integrity telemetry.",
+      "Create an availability dashboard.",
+      "Document backup and restore procedures."
+    ],
+    "tools": [
+      "Windows",
+      "Game Server",
+      "Splunk",
+      "SSH",
+      "Logging",
+      "Monitoring"
+    ],
+    "repo": "secure-game-server-soc-lab",
+    "diagram": "diagram-server.svg"
+  },
+  {
+    "id": "breakfix",
+    "title": "Break/Fix & Setup Library",
+    "category": "it",
+    "label": "IT Support & Administration",
+    "summary": "A practical library of endpoint, account, peripheral, room, network, deployment, and custom-PC troubleshooting.",
+    "employer": "Shows the day-to-day work behind the larger metrics: identify the failing layer, restore service, validate the result with the user, and leave useful documentation.",
+    "scope": [
+      "Healthcare endpoints and peripherals",
+      "University staff, rooms, and events",
+      "Active Directory account support",
+      "Windows deployment and patching",
+      "Custom PCs and home servers"
+    ],
+    "actions": [
+      "Imaged, deployed, patched, encrypted, labeled, and validated Windows endpoints.",
+      "Resolved printer, queue, mapping, driver, scanner, webcam, microphone, and connectivity problems.",
+      "Installed and supported badge and barcode scanners.",
+      "Handled password resets and lockouts with identity verification.",
+      "Supported projectors, audiovisual racks, displays, wireless presentation, and live events.",
+      "Built and troubleshot custom PCs, cooling, storage, power, firmware, and operating systems."
+    ],
+    "metrics": [
+      [
+        "1,000+",
+        "endpoints"
+      ],
+      [
+        "100+",
+        "badge setups"
+      ],
+      [
+        "50+",
+        "rooms"
+      ],
+      [
+        "20+",
+        "custom PCs"
+      ]
+    ],
+    "evidence": [
+      "Deployment checklist",
+      "ServiceNow handoff notes",
+      "Peripheral validation",
+      "Room test sequence",
+      "Account verification process",
+      "PC stability tests"
+    ],
+    "problems": [
+      [
+        "A symptom can come from several layers",
+        "A printer failure could be queue, driver, mapping, network, or hardware.",
+        "Tested from simplest user-visible layer back toward infrastructure."
+      ],
+      [
+        "A fix may work only temporarily",
+        "Restarting a service can hide the root cause.",
+        "Repeated the workflow and checked logs, configuration, and persistence."
+      ],
+      [
+        "Fast work can create inventory mistakes",
+        "High deployment volume increases labeling and assignment risk.",
+        "Used established staging, asset checks, and final validation before release."
+      ]
+    ],
+    "findings": [
+      "Established checklists improved speed without dropping validation.",
+      "Clear handoff notes reduced repeated troubleshooting.",
+      "The same layered reasoning applies across endpoints, rooms, peripherals, and custom systems."
+    ],
+    "limits": [
+      "Some enterprise changes required escalation or administrator approval.",
+      "Not every repair had access to replacement parts immediately.",
+      "Representative PC configurations on the site describe common build types rather than claiming every exact component combination as a separate personal build."
+    ],
+    "next": [
+      "Continue building a searchable troubleshooting knowledge base.",
+      "Add before-and-after validation examples.",
+      "Create a standardized PC intake and burn-in checklist."
+    ],
+    "tools": [
+      "Windows",
+      "Active Directory",
+      "MECM",
+      "ServiceNow",
+      "BitLocker",
+      "Printers",
+      "AV",
+      "Hardware"
+    ],
+    "repo": null,
+    "diagram": "diagram-pc.svg"
+  },
+  {
+    "id": "soc-lab",
+    "title": "Commonwealth University SOC Lab",
+    "category": "cyber",
+    "label": "University SOC Operations",
+    "summary": "Worked through approximately 20 simulated cases in a Wazuh-centered university SOC workflow. Cases included suspicious IP activity, phishing, impossible or unexpected geolocation, suspected data exfiltration, denial-of-service activity, privilege escalation, encoded malware payloads, domain blocking, and IP/MAC resolution.",
+    "service": "The lab connected monitoring, investigation, incident response, digital forensics, and formal reporting inside one established workflow. It gave me repeated practice moving from an alert to supporting evidence, a defensible conclusion, and a documented containment recommendation.",
+    "overview": "Commonwealth University\u2013Bloomsburg built the SOC Lab to give students hands-on experience with the same sequence used in modern security operations: detection, enrichment, correlation, investigation, and reporting. Under Dr. Atdhe Buja, students practiced analyst, incident responder, and threat analyst responsibilities in a networked lab aligned with NIST incident-handling guidance. My work was centered mostly in Wazuh, where I reviewed multiple alert types, mapped observed behavior to MITRE ATT&CK tactics, techniques, and procedures, gathered supporting endpoint and network evidence, and wrote formal containment procedures for the simulated incident-response team.",
+    "scope": [
+      "Wazuh-centered alert monitoring and triage",
+      "Approximately 20 simulated cases across multiple alert types",
+      "MITRE ATT&CK tactic, technique, and procedure mapping",
+      "Formal containment recommendations for incident-response handoffs",
+      "Endpoint, network, identity, geolocation, and domain evidence",
+      "Chain of custody and court-level technical documentation"
+    ],
+    "actions": [
+      "Reviewed and prioritized approximately 20 simulated cases rather than treating each alert as an isolated event.",
+      "Used Wazuh as the primary monitoring and investigation platform, with supporting evidence from endpoint, network, identity, and threat-intelligence sources.",
+      "Mapped observed procedures to MITRE ATT&CK tactics and techniques so the alert behavior could be described consistently and connected to likely attacker objectives.",
+      "Triaged suspicious IP activity, phishing, impossible or out-of-building geolocation, suspected data exfiltration, denial-of-service behavior, privilege escalation, and encoded or decoded malware payloads.",
+      "Resolved IP and MAC address relationships, reviewed domain activity, and documented domain-blocking recommendations when the evidence supported containment.",
+      "Analyzed threat maps and discussed advanced persistent threat groups, including the behaviors, targeting patterns, persistence methods, and operational qualities that distinguish them.",
+      "Preserved evidence with chain-of-custody awareness and wrote court-level documentation that separated confirmed facts, analyst interpretation, limitations, and recommended next actions.",
+      "Prepared formal containment procedures for the simulated incident-response team, including affected systems, indicators, immediate isolation steps, blocking actions, validation, and escalation notes."
+    ],
+    "metrics": [
+      [
+        "~20",
+        "cases triaged"
+      ],
+      [
+        "Wazuh",
+        "primary platform"
+      ],
+      [
+        "8+",
+        "alert types"
+      ],
+      [
+        "MITRE",
+        "TTP mapping"
+      ]
+    ],
+    "evidence": [
+      "Official Commonwealth University SOC Lab article",
+      "Dr. Atdhe Buja recognition post naming participating students",
+      "Wazuh alert queues and case notes",
+      "MITRE ATT&CK mappings",
+      "IP, MAC, domain, identity, and geolocation correlation",
+      "Formal containment procedures",
+      "Chain-of-custody records",
+      "Court-level incident documentation"
+    ],
+    "problems": [
+      [
+        "One alert rarely explained the full incident",
+        "A suspicious IP, geolocation anomaly, or privilege event could be benign without surrounding context.",
+        "Correlated identity, endpoint, network, domain, timing, and threat-intelligence evidence before assigning severity or recommending containment."
+      ],
+      [
+        "MITRE mappings could become too broad",
+        "A single alert may resemble several techniques without proving the complete attack path.",
+        "Mapped only the observed procedure, documented the supporting evidence, and kept likely attacker intent separate from confirmed behavior."
+      ],
+      [
+        "Containment notes needed to be actionable",
+        "A vague recommendation such as 'block the threat' does not tell an incident-response team what to isolate, preserve, or validate.",
+        "Wrote formal steps covering the affected asset, indicators, immediate controls, evidence preservation, validation, escalation, and rollback considerations."
+      ],
+      [
+        "Attribution and threat-map data had limits",
+        "Threat maps and reputation sources provide context but can overstate certainty.",
+        "Used them as enrichment, compared them with local evidence, and documented uncertainty rather than presenting a map or score as proof."
+      ]
+    ],
+    "findings": [
+      "The strongest investigations came from correlating Wazuh alerts with identity, endpoint, network, IP, MAC, domain, and geolocation evidence.",
+      "MITRE ATT&CK mapping made the reasoning behind an escalation easier to explain and gave the incident-response team a consistent description of the observed behavior.",
+      "Formal containment procedures were most useful when they included evidence-preservation requirements, validation steps, and clear ownership for the next action.",
+      "Chain of custody and court-level documentation improved the defensibility of conclusions by separating evidence, interpretation, and limitations.",
+      "The university lab reflected the complete detection-to-reporting workflow described in Commonwealth University's official SOC Lab article."
+    ],
+    "limits": [
+      "The cases were simulated within an academic environment rather than handled on a live production network.",
+      "Administrative control of the lab infrastructure and scenario design remained with faculty.",
+      "Threat maps, reputation data, and public intelligence were treated as supporting context rather than proof of attribution.",
+      "The approximate case count reflects the body of scenarios completed and reviewed, not a claim of production incident volume."
+    ],
+    "next": [
+      "Continue building Wazuh detections and dashboards in the personal SOC lab.",
+      "Turn selected university scenarios into concise analyst handoff examples without exposing protected course materials.",
+      "Expand containment playbooks for phishing, privilege escalation, exfiltration, denial-of-service activity, and suspicious remote access.",
+      "Practice additional MITRE ATT&CK mappings and detection validation against controlled endpoint telemetry.",
+      "Reinforce the university workflow through 65+ TryHackMe labs and continued Splunk Search Processing Language practice focused on time correlation and alert investigation."
+    ],
+    "tools": [
+      "Wazuh",
+      "MITRE ATT&CK",
+      "NIST 800-61",
+      "Velociraptor",
+      "TheHive",
+      "Cortex",
+      "VirusTotal",
+      "Chain of Custody"
+    ],
+    "external": "https://www.commonwealthu.edu/news/building-cybersecurity-workforce-soc-lab-experience-cu-bloomsburg",
+    "diagram": "diagram-wazuh.svg",
+    "employer": "Demonstrates alert triage, MITRE ATT&CK tactic and technique mapping, evidence handling, chain of custody, threat-map review, advanced persistent threat discussion, formal containment writing, and structured handoff to the simulated incident-response team."
+  }
+]

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700">
+<rect width="1200" height="700" rx="36" fill="#111319"/>
+<text x="70" y="78" fill="#f19a89" font-family="Arial" font-size="30" font-weight="700">Wazuh detection path</text>
+<text x="70" y="116" fill="#b9b5b0" font-family="Arial" font-size="18">Controlled activity → telemetry → parsing → custom rule → dashboard evidence</text>
+<g font-family="Arial" text-anchor="middle">
+<g transform="translate(70 210)"><rect width="230" height="180" rx="24" fill="#1b1e25" stroke="#e78373"/><text x="115" y="55" fill="#fff" font-size="24" font-weight="700">Kali Linux</text><text x="115" y="92" fill="#b9b5b0" font-size="17">Controlled Nmap scan</text><text x="115" y="124" fill="#b9b5b0" font-size="17">Safe test traffic</text></g>
+<g transform="translate(370 210)"><rect width="230" height="180" rx="24" fill="#1b1e25" stroke="#e78373"/><text x="115" y="55" fill="#fff" font-size="24" font-weight="700">Windows 11</text><text x="115" y="92" fill="#b9b5b0" font-size="17">Firewall drop log</text><text x="115" y="124" fill="#b9b5b0" font-size="17">Wazuh agent + Sysmon</text></g>
+<g transform="translate(670 210)"><rect width="230" height="180" rx="24" fill="#1b1e25" stroke="#e78373"/><text x="115" y="55" fill="#fff" font-size="24" font-weight="700">Wazuh Manager</text><text x="115" y="92" fill="#b9b5b0" font-size="17">Rule 4101 → 100100</text><text x="115" y="124" fill="#b9b5b0" font-size="17">MITRE T1046</text></g>
+<g transform="translate(970 210)"><rect width="160" height="180" rx="24" fill="#1b1e25" stroke="#e78373"/><text x="80" y="55" fill="#fff" font-size="24" font-weight="700">Dashboard</text><text x="80" y="94" fill="#b9b5b0" font-size="17">6 alerts</text><text x="80" y="128" fill="#b9b5b0" font-size="17">Level 7</text></g>
+</g>
+<g fill="none" stroke="#f19a89" stroke-width="8" stroke-linecap="round"><path d="M305 300 H350"/><path d="M605 300 H650"/><path d="M905 300 H950"/></g>
+<g fill="#f19a89"><path d="M350 300 l-18 -12 v24z"/><path d="M650 300 l-18 -12 v24z"/><path d="M950 300 l-18 -12 v24z"/></g>
+<g font-family="Arial"><rect x="70" y="475" width="1060" height="145" rx="24" fill="#171a20"/><text x="105" y="520" fill="#fff" font-size="22" font-weight="700">Troubleshooting path</text><text x="105" y="558" fill="#b9b5b0" font-size="18">wazuh-logtest → XML validation → rule loading → field matching → alert verification</text><text x="105" y="594" fill="#b9b5b0" font-size="18">The write-up includes the failed attempts, root causes, fixes, and screenshots needed to prove the result.</text></g>
+</svg>

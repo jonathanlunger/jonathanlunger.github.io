@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700">
+<rect width="1200" height="700" rx="36" fill="#111319"/>
+<text x="70" y="78" fill="#f19a89" font-family="Arial" font-size="30" font-weight="700">Home server stack</text>
+<text x="70" y="116" fill="#b9b5b0" font-family="Arial" font-size="18">Hardware build, Linux administration, containers, secure publishing, and recovery planning</text>
+<g font-family="Arial">
+<rect x="80" y="190" width="270" height="370" rx="28" fill="#1b1e25" stroke="#e78373"/>
+<text x="215" y="245" fill="#fff" font-size="25" font-weight="700" text-anchor="middle">Micro Center build</text>
+<text x="120" y="300" fill="#b9b5b0" font-size="18">• CPU / board bundle</text><text x="120" y="340" fill="#b9b5b0" font-size="18">• 32 GB memory</text><text x="120" y="380" fill="#b9b5b0" font-size="18">• NVMe boot storage</text><text x="120" y="420" fill="#b9b5b0" font-size="18">• Mirrored data drives</text><text x="120" y="460" fill="#b9b5b0" font-size="18">• Airflow and power checks</text><text x="120" y="500" fill="#b9b5b0" font-size="18">• BIOS and stability testing</text>
+<rect x="465" y="190" width="270" height="370" rx="28" fill="#1b1e25" stroke="#e78373"/>
+<text x="600" y="245" fill="#fff" font-size="25" font-weight="700" text-anchor="middle">Ubuntu + Docker</text>
+<text x="505" y="300" fill="#b9b5b0" font-size="18">• Containers and volumes</text><text x="505" y="340" fill="#b9b5b0" font-size="18">• Restart policies</text><text x="505" y="380" fill="#b9b5b0" font-size="18">• SSH administration</text><text x="505" y="420" fill="#b9b5b0" font-size="18">• Logs and updates</text><text x="505" y="460" fill="#b9b5b0" font-size="18">• Backup verification</text><text x="505" y="500" fill="#b9b5b0" font-size="18">• Recovery notes</text>
+<rect x="850" y="190" width="270" height="370" rx="28" fill="#1b1e25" stroke="#e78373"/>
+<text x="985" y="245" fill="#fff" font-size="25" font-weight="700" text-anchor="middle">Public access</text>
+<text x="890" y="300" fill="#b9b5b0" font-size="18">• Caddy reverse proxy</text><text x="890" y="340" fill="#b9b5b0" font-size="18">• Cloudflare Tunnel</text><text x="890" y="380" fill="#b9b5b0" font-size="18">• DNS routing</text><text x="890" y="420" fill="#b9b5b0" font-size="18">• Automated HTTPS</text><text x="890" y="460" fill="#b9b5b0" font-size="18">• No direct origin exposure</text><text x="890" y="500" fill="#b9b5b0" font-size="18">• Service validation</text>
+</g>
+<g fill="none" stroke="#f19a89" stroke-width="8"><path d="M355 375 H445"/><path d="M740 375 H830"/></g><g fill="#f19a89"><path d="M445 375 l-18 -12 v24z"/><path d="M830 375 l-18 -12 v24z"/></g>
+</svg>

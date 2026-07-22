@@ -1,0 +1,28 @@
+assets/Jonathan_Lunger_Bachelors_Degree.png | 1904x935 | RGB
+assets/degree-preview.jpg | 1600x786 | RGB
+assets/dog-heeler-close.jpg | 1200x900 | RGB
+assets/dog-heeler-grass.jpg | 1200x900 | RGB
+assets/dog-lab-close.jpg | 1200x900 | RGB
+assets/dog-lab-sitting.jpg | 1200x900 | RGB
+assets/images/heeler-close.jpg | 960x1792 | RGB
+assets/images/heeler-grass.jpg | 960x1792 | RGB
+assets/images/jonathan-hero.png | 1086x1448 | RGB
+assets/images/jonathan-purple-tie.jpg | 1309x1598 | RGB
+assets/images/jonathan-suit-original.jpg | 851x1366 | RGB
+assets/images/lab-close.jpg | 960x1792 | RGB
+assets/images/lab-sitting.jpg | 960x1792 | RGB
+assets/images/lifting.jpg | 1170x1271 | RGB
+assets/jonathan-suit-original-clean.jpg | 851x1366 | RGB
+assets/jonathan-suit-original.jpg | 851x1366 | RGB
+assets/lifting-photo.jpg | 1170x1271 | RGB
+assets/originals/blue-heeler-close-original.JPG | 960x1792 | RGB
+assets/originals/blue-heeler-grass-original.JPG | 960x1792 | RGB
+assets/originals/degree-viewer-original.png | 1904x1055 | RGBA
+assets/originals/jonathan-suit-original.jpg | 851x1366 | RGB
+assets/originals/lifting-original.jpg | 1170x1271 | RGB
+assets/originals/suit-headshot-original.jpeg | 1309x1598 | RGB
+assets/originals/yellow-lab-close-original.JPG | 960x1792 | RGB
+assets/originals/yellow-lab-sitting-original.JPG | 960x1792 | RGB
+assets/securityplus-preview.jpg | 1294x1000 | RGB
+
+SOC post screenshot: soc-lab-linkedin-post.png
